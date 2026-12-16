@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151e"><title>Spielraum · 像素剧场 v0.2.6</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZhZGM0IiBkPSJNMSAyaDM4djMxSDI5di00aDJ2LTdoLTJ2LTNoM3YtN2gtNVY5SDEzdjNIOHY3aDN2M0g5djdoMnY0SDFaIi8+PHBhdGggZmlsbD0iI2NmNWI4OCIgZD0iTTMgNmgzdjExSDN6bTMxIDBoM3YxMWgtM3pNNSAyNGgydjhINXptMjggMGgydjhoLTJ6TTkgNGgyMnYzSDl6Ii8+PHBhdGggZmlsbD0iI2ZmZGI5NCIgZD0iTTEgMTloMTB2Mkgxem0yOCAwaDEwdjJIMjl6TTE5IDEyaDJ2NGgydjJoM3YyaC0zdjJoLTJ2NGgtMnYtNGgtMnYtMmgtM3YtMmgzdi0yaDJ6Ii8+PC9zdmc+Cg=="><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151e"><title>Spielraum · 像素剧场 v0.2.7</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZhZGM0IiBkPSJNMSAyaDM4djMxSDI5di00aDJ2LTdoLTJ2LTNoM3YtN2gtNVY5SDEzdjNIOHY3aDN2M0g5djdoMnY0SDFaIi8+PHBhdGggZmlsbD0iI2NmNWI4OCIgZD0iTTMgNmgzdjExSDN6bTMxIDBoM3YxMWgtM3pNNSAyNGgydjhINXptMjggMGgydjhoLTJ6TTkgNGgyMnYzSDl6Ii8+PHBhdGggZmlsbD0iI2ZmZGI5NCIgZD0iTTEgMTloMTB2Mkgxem0yOCAwaDEwdjJIMjl6TTE5IDEyaDJ2NGgydjJoM3YyaC0zdjJoLTJ2NGgtMnYtNGgtMnYtMmgtM3YtMmgzdi0yaDJ6Ii8+PC9zdmc+Cg=="><style>
 /* style.css */
 :root{font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#f5f2f4;background:#121117;--panel:#1d1b24;--bar:#18171f;--box:#282631;--line:#34313e;--fade:#a6a3b5;--pink:#ffadc7;--lane:46px;color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body,h1,h2,h3,p{margin:0}body{min-height:100dvh}svg{width:19px;height:19px;flex-shrink:0;stroke-width:1.75}b[data-ic]{display:inline-flex}button,input,textarea,select{font:inherit;min-width:0;color:inherit}button{background:none;border:0;user-select:none;display:inline-flex;justify-content:center;align-items:center;text-align:center;cursor:pointer;gap:7px;padding:0 10px;border-radius:8px;min-height:38px;font-size:.9rem;white-space:nowrap;touch-action:manipulation}button:disabled{opacity:.34;cursor:default}button:active{filter:brightness(1.2)}:focus-visible{outline:2px solid var(--pink);outline-offset:1px}button,input,select{transition:background-color .15s,color .15s}i{width:1px;height:22px;background:var(--line);margin:0 12px}.grow{flex:1}header,.logo,.show,#transport,.left,.right,.bar,.heading,.pair,.foot,.select,.line,.head,.opts,.colorrow,.key,.tools{display:flex;align-items:center}
 header{height:66px;border-bottom:1px solid var(--line);padding:0 24px;background:var(--panel);gap:3px}.logo{gap:10px}.logo img{width:36px;image-rendering:pixelated}.logo strong{font:600 1.65rem Georgia,serif;color:#fff4f0;letter-spacing:-.8px}header i:first-of-type{margin:0 14px 0 20px}.square{width:36px;flex-shrink:0;padding:0;color:#cdcad7}.pink,.round{color:#281522;background:var(--pink);font-weight:650}.show{padding:0 17px;margin-left:17px;height:38px}.show svg,.round svg{width:16px;fill:currentColor}.round{width:38px;height:38px;border-radius:50%;flex-shrink:0}#saved{font-size:.85rem;color:var(--fade);padding:0 3px}#saved svg{width:16px;color:#9ccdb7}#project{font-size:1rem;font-weight:550;gap:12px}#project span{max-width:30vw;text-overflow:ellipsis;overflow:hidden}#project svg{width:16px;color:var(--fade)}
@@ -26,6 +26,31 @@ dialog{width:min(440px,94vw);max-height:90dvh;border:1px solid #4a4353;border-ra
 .lightControls .hint{margin:3px 0 13px;font-size:.84rem;line-height:1.55}
 .lightControls .field input[type=range]{height:36px}
 .lightControls input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}
+
+/* Video export */
+.movieBtn{margin-left:14px;flex-shrink:0}
+.movieBtn svg{width:17px}
+.movieLibrary{margin-top:10px}
+#dialog.movieBox{width:min(510px,95vw);padding:20px;overscroll-behavior:contain}
+.movieBox .movieName{display:flex;justify-content:space-between;gap:12px;color:#eee9f6;margin:12px 0;font-size:.92rem}
+.movieName strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movieName span,.movieLine output{color:var(--pink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.movieBox canvas,.movieBox video{display:block;background:#110c19;width:100%;aspect-ratio:2;object-fit:contain;border-radius:9px;max-height:40dvh}
+.movieBox canvas{image-rendering:pixelated}
+.movieBox .hint{font-size:.89rem;color:#cbc7d8;margin:10px 0 14px}
+.movieLine{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:.94rem}
+.movieLine select{width:auto;min-width:0}
+.movieBox label{display:flex;align-items:center;justify-content:flex-start;gap:9px;color:inherit;min-height:42px;font-size:.94rem;cursor:pointer}
+.movieBox input[type=checkbox]{width:19px;height:19px;accent-color:var(--pink);margin:0}
+.movieBox progress{accent-color:var(--pink);width:100%;height:9px;margin:9px 0}
+.movieBox button{min-height:42px}
+.movieBox .pair{flex-wrap:wrap}
+.movieBox .pair button{padding:0 6px;flex:1 1 auto}
+.movieBox .movieSave{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:8px;min-height:42px;padding:0 10px;font-size:.94rem;flex:1 1 auto}
+.movieBox .movieSave svg{width:17px}
+@media(max-width:1120px){header #saved{font-size:0;gap:0}.movieBtn{margin-left:6px}header #project{min-width:0}header #project span{min-width:0}}
+@media(max-width:840px){.logo .version,header #saved{display:none}.movieBtn{margin:0;padding:0 8px}.logo strong{font-size:1.2rem}header i:first-of-type{margin:0 5px}}
+@media(max-width:540px){.movieBtn span{display:none}.movieBtn{width:38px;border:0;background:none}header .logo{flex-shrink:0}header #project span{max-width:22vw}.movieBox .movieLine{gap:6px}.movieBox .movieLine select{max-width:76%}}
 
 </style>
 <style>
@@ -334,10 +359,11 @@ button.toggleM[aria-pressed=true]{background:#ff9bb4;color:#2a111d;border-color:
 </style>
 </head>
 <body><header>
-<div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZhZGM0IiBkPSJNMSAyaDM4djMxSDI5di00aDJ2LTdoLTJ2LTNoM3YtN2gtNVY5SDEzdjNIOHY3aDN2M0g5djdoMnY0SDFaIi8+PHBhdGggZmlsbD0iI2NmNWI4OCIgZD0iTTMgNmgzdjExSDN6bTMxIDBoM3YxMWgtM3pNNSAyNGgydjhINXptMjggMGgydjhoLTJ6TTkgNGgyMnYzSDl6Ii8+PHBhdGggZmlsbD0iI2ZmZGI5NCIgZD0iTTEgMTloMTB2Mkgxem0yOCAwaDEwdjJIMjl6TTE5IDEyaDJ2NGgydjJoM3YyaC0zdjJoLTJ2NGgtMnYtNGgtMnYtMmgtM3YtMmgzdi0yaDJ6Ii8+PC9zdmc+Cg==" alt=""><strong>Spielraum</strong><span class="version">v0.2.6</span></div><i></i>
+<div class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjZmZhZGM0IiBkPSJNMSAyaDM4djMxSDI5di00aDJ2LTdoLTJ2LTNoM3YtN2gtNVY5SDEzdjNIOHY3aDN2M0g5djdoMnY0SDFaIi8+PHBhdGggZmlsbD0iI2NmNWI4OCIgZD0iTTMgNmgzdjExSDN6bTMxIDBoM3YxMWgtM3pNNSAyNGgydjhINXptMjggMGgydjhoLTJ6TTkgNGgyMnYzSDl6Ii8+PHBhdGggZmlsbD0iI2ZmZGI5NCIgZD0iTTEgMTloMTB2Mkgxem0yOCAwaDEwdjJIMjl6TTE5IDEyaDJ2NGgydjJoM3YyaC0zdjJoLTJ2NGgtMnYtNGgtMnYtMmgtM3YtMmgzdi0yaDJ6Ii8+PC9zdmc+Cg==" alt=""><strong>Spielraum</strong><span class="version">v0.2.7</span></div><i></i>
 <button id="project" data-do="projects"><span id="title"></span><b data-ic="chevron-down"></b></button>
 <div class="grow"></div><button class="square" data-do="undo" title="撤销" id="undo"><b data-ic="undo-2"></b></button><button class="square" id="redo" data-do="redo" title="重做"><b data-ic="redo-2"></b></button><i></i>
 <button id="saved" data-do="projects"></button>
+<button class="soft movieBtn" data-do="movie" title="导出视频" aria-label="导出视频"><b data-ic="download"></b><span>导出视频</span></button>
 <button class="pink show" data-do="show"><b data-ic="play"></b>正式演出</button></header>
 <main><section class="studio">
 <div id="stage"><canvas width="480" height="240" id="scene" aria-label="舞台，拖动演员或道具改变位置"></canvas><div class="caption" hidden id="caption"></div><div id="fly" hidden></div><div id="curtains"></div><div id="credits" hidden></div></div>
@@ -889,7 +915,7 @@ function render(ctx,p,t,bg,fg,focus){
 
 <script>
 /* sound.js */
-let ac,master,voiceBus,videoLimiter,mute=false,soundOrigin=null
+let ac,master,voiceBus,mute=false,soundOrigin=null
 const buses=new Map(),sources=new Set()
 function mixOutput(id){
  if(buses.has(id))return buses.get(id).input
@@ -912,9 +938,14 @@ function setLevels(fresh){
 }
 const chords=[[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62],[38,45,50,53,57],[40,47,52,56,59],[45,52,57,60,64],[40,47,52,56,59]]
 const melody=[76,72,71,69,71,72,77,76,72,69,67,69,72,76,79,81,79,76,74,71,67,69,71,74,77,76,74,72,69,65,68,71,76,80,83,80,81,76,72,71,69,72,71,68,64,68,71,76]
+function mixLimiter(){
+ const limiter=ac.createDynamicsCompressor()
+ limiter.threshold.value=-6;limiter.knee.value=4;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.16
+ return limiter
+}
 function initAudio(){
  if(!window.AudioContext&&!window.webkitAudioContext)return
- if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createGain();const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-6;limiter.knee.value=4;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.16;master.connect(limiter);limiter.connect(ac.destination);videoLimiter=limiter;level()}
+ if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createGain();const limiter=mixLimiter();master.connect(limiter);limiter.connect(ac.destination);level()}
  if(ac.state!=='running')ac.resume()
  silence()
 }
@@ -936,21 +967,21 @@ function tone(midi,len,vol,at,type,out){
  sources.add(osc);osc.onended=()=>sources.delete(osc);osc.start(t);osc.stop(t+len+.04)
  }
 }
-function score(t,skip='',origin=null){
+function score(t,skip='',origin=null,ahead=0){
  if(!ac||ac.state!=='running')return
  soundOrigin??=origin??(ac.currentTime-t+.015)
  for(const e of project.cues){
- if(e.id===skip||e.at>t+.13||t>=e.at+e.len)continue
+ if(e.id===skip||e.at>t+(ahead||.13)||t>=e.at+e.len)continue
  if(!isBand(e.who)&&!(isLine(e.who)&&e.act===6&&e.sequence))continue
  const out=mixOutput(e.who),base=soundOrigin+e.at
  if(e.media)playRecording(e,base,out)
- else if(e.tune===3)sing(e,t-e.at,base,out)
- else preset(e,t,base,out)
+ else if(e.tune===3)sing(e,t-e.at,base,out,ahead||.28)
+ else preset(e,t,base,out,ahead||.16)
  }
 }
-function preset(e,t,base,out){
+function preset(e,t,base,out,ahead=.16){
  let step=30/e.tempo,idx=queued.get(e.id)??Math.max(0,Math.floor((t-e.at)/step))
- while(idx*step<e.len&&base+idx*step<=ac.currentTime+.16){
+ while(idx*step<e.len&&base+idx*step<=ac.currentTime+ahead){
  let dt=base+idx*step-ac.currentTime
  if(dt<-.12){idx++;continue}
  let bar=Math.floor(idx/6)%8,part=idx%6,c=chords[bar],v=e.gain/100,offset=e.tune===1?5:e.tune===2?-5:0
@@ -985,14 +1016,14 @@ function solo(n,duration,volume,when,voice,out=voiceBus){
  osc.connect(env);env.connect(out);sources.add(osc);osc.onended=()=>sources.delete(osc);osc.start(start);osc.stop(end)
 }
 const queued=new Map()
-function sing(e,t,origin,out=voiceBus){
+function sing(e,t,origin,out=voiceBus,ahead=.28){
  if(!ac||!e.sequence?.length)return
  let step=tickSize(e),limit=e.len
  if(!queued.has(e.id))queued.set(e.id,{i:0,base:origin??(ac.currentTime-t+.018)})
  let q=queued.get(e.id)
  while(q.i<e.sequence.length){
  let a=e.sequence[q.i],s=step*a.s,end=Math.min(limit,step*(a.s+a.l))
- if(s>t+.28||s>=limit)break
+ if(s>t+ahead||s>=limit)break
  q.i++
  let on=Math.max(q.base+s,ac.currentTime)
  if(q.base+end>on)solo(a.n,q.base+end-on,e.gain/100,on,e.voice,out)
@@ -1092,8 +1123,13 @@ function starterMelody(e){
  const steps=Math.ceil(e.len/tickSize(e)),notes=[60,64,67,69,67,64,62,60]
  e.sequence=Array.from({length:Math.ceil(steps/4)},(_,i)=>({n:notes[i%notes.length],s:i*4,l:Math.min(4,steps-i*4)}))
 }
-let book={list:[],current:''},saved=true
-try{let obj=JSON.parse(localStorage.getItem(key));if(obj?.list?.length)book=obj}catch{}
+let book={list:[],current:''},saved=true,storedCopy
+// Never replace a failed read or a newer copy saved by another tab.
+try{
+ const raw=localStorage.getItem(key),obj=JSON.parse(raw)
+ if(raw===null)storedCopy=null
+ else if(Array.isArray(obj?.list)&&obj.list.length){book=obj;storedCopy=raw}
+}catch{}
 let project=book.list.find(p=>p.id===book.current)||book.list[0]||demo()
 splitCues(project)
 let who=project.cast[0].id,tab=0,cid='',time=0,playing=false,watch=false,loop=false,zoom=1,prev=0,notes=[],later=[],drag=null,toastTimer,finishTimer,dirty=true,cache='',bg,fg,activeItem=-1
@@ -1103,7 +1139,16 @@ function notice(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout
 function store(){
  let i=book.list.findIndex(p=>p.id===project.id)
  if(i===-1)book.list.unshift(project);else book.list[i]=project;book.current=project.id
- try{localStorage.setItem(key,JSON.stringify(book));saved=true}catch{if(saved)notice('本机存储不可用，请导出剧本备份');saved=false}
+ try{
+  if(storedCopy===undefined||localStorage.getItem(key)!==storedCopy){
+   if(saved)notice('存档读取失败或已在别处修改。请先导出剧本备份。')
+   saved=false
+  }else{
+   const data=JSON.stringify(book)
+   if(data!==storedCopy)localStorage.setItem(key,data)
+   storedCopy=data;saved=true
+  }
+ }catch{if(saved)notice('本机存储不可用，请导出剧本备份');saved=false}
  $('saved').innerHTML=icon(saved?'circle-check':'save')+(saved?'已保存到本机':'请导出备份')
 }
 function historyStart(){let s=JSON.stringify(project);if(notes.at(-1)!==s)notes.push(s);while(notes.length>1&&(notes.length>50||notes.reduce((n,x)=>n+x.length,0)>15000000))notes.shift();later=[]}
@@ -1126,11 +1171,17 @@ function meta(){
 function refresh(reset=false){
  store();meta();timeline();sidebar(reset);draw();prepareMusic()
 }
+function captionLines(actors,limit){
+ return actors.filter(o=>o.lineText).map(o=>{
+  const text=Array.from(o.lineText),size=Math.ceil(text.length/Math.ceil(text.length/limit)),from=Math.floor(o.syllable*Math.ceil(text.length/limit))*size
+  return {name:o.a.name,text:text.slice(from,from+size).join('')}
+ })
+}
 function draw(){
  let k=[project.sky,project.rail,project.curtain,project.useSet,project.deck].join('_')
  if(k!==cache||lastSet!==project.backdrop){lastSet=project.backdrop;bg=background(project);fg=front(project);cache=k}
  const actors=render(frame,project,time,bg,fg,drag?.type==='stage'&&drag.actor?.id)
- let words=actors.filter(o=>o.lineText).map(o=>{let lines=Array.from(o.lineText),limit=innerWidth<650?22:36,n=Math.ceil(lines.length/limit),size=Math.ceil(lines.length/n),from=Math.floor(o.syllable*n)*size;return '<strong>'+esc(o.a.name)+'</strong>'+esc(lines.slice(from,from+size).join(''))}).join('<br>')
+ let words=captionLines(actors,innerWidth<650?22:36).map(o=>'<strong>'+esc(o.name)+'</strong>'+esc(o.text)).join('<br>')
  let cap=$('caption');if(cap.innerHTML!==words)cap.innerHTML=words;cap.hidden=!words
  $('now').textContent=fmt(time)
  if($('needle'))$('needle').style.left='clamp(1px,'+(time/project.duration*100)+'%,100% - 2px)'
@@ -1270,7 +1321,7 @@ function confirmBox(prompt,op,id=''){
  popup('请确认','<p>'+esc(prompt)+'</p>'+pair(button('cancel','取消'),button(op,'确认','','danger',id)))
 }
 function library(){
- popup('我的剧目',field('当前剧名','<input aria-label="当前剧名" maxlength="36" id="newTitle" value="'+esc(project.title)+'">')+button('rename','保存剧名','check','soft full')+bar+pair(button('new','新建剧目','plus'),button('example','载入 Helpless','clapperboard'))+'<div class="library">'+book.list.map(p=>'<div class="line">'+button('load',esc(p.title),p===project?'check':'book-open',p===project?'soft on':'soft',p.id)+button('copyProject','','copy','square',p.id)+(book.list.length>1?button('remove','','trash-2','square',p.id):'')+'</div>').join('')+'</div>'+pair(button('export','导出剧本','download'),button('import','导入剧本','upload'))+button('videoExport','导出视频','download','pink full')+'<p class="hint">剧目保存在当前浏览器。导出剧本会包含导入的原始音乐，换设备前请先导出。导入会创建副本。</p>'+button('help','排练指南','book-open','soft full'))
+ popup('我的剧目',field('当前剧名','<input aria-label="当前剧名" maxlength="36" id="newTitle" value="'+esc(project.title)+'">')+button('rename','保存剧名','check','soft full')+bar+pair(button('new','新建剧目','plus'),button('example','载入 Helpless','clapperboard'))+'<div class="library">'+book.list.map(p=>'<div class="line">'+button('load',esc(p.title),p===project?'check':'book-open',p===project?'soft on':'soft',p.id)+button('copyProject','','copy','square',p.id)+(book.list.length>1?button('remove','','trash-2','square',p.id):'')+'</div>').join('')+'</div>'+pair(button('export','导出剧本','download'),button('import','导入剧本','upload'))+button('movie','导出视频','clapperboard','soft full movieLibrary')+'<p class="hint">剧目保存在当前浏览器。导出剧本会包含导入的原始音乐，换设备前请先导出。导入会创建副本。</p>'+button('help','排练指南','book-open','soft full'))
 }
 const trackId=()=>tab===2?'light':tab===3?selectedBand():who
 function firstGap(id,at,len,ignore=''){
@@ -1368,8 +1419,8 @@ document.addEventListener('click',ev=>{
  if(op==='copyProject'){let p=structuredClone(book.list.find(p=>p.id===id));p.id=uid();p.title+=' · 副本';return switchTo(p)}
  if(op==='remove')return confirmBox('删除《'+book.list.find(p=>p.id===id).title+'》？删除后无法撤销。','removeYes',id)
  if(op==='removeYes'){book.list=book.list.filter(p=>p.id!==id);if(project.id===id)switchTo(book.list[0]);store();library();return}
+ if(op==='movie')return movieDialog()
  if(op==='export')return exportWithMusic()
- if(op==='videoExport')return videoExportDialog()
  if(bandAction(op,id))return
  if(op==='import'){$('open').click();return}
  if(op==='tab'||op==='track'||op==='closecue'){
@@ -2573,91 +2624,6 @@ function checkBand(p,test,num){
  for(let n of q.peaks)num(n,0,100)
  }
 }
-
-/* Video export: record a dedicated stage canvas and the existing audio mix. */
-let videoBusy=false;
-function videoExportDialog(){
- if(videoBusy)return;
- popup('导出视频','<p>录制完整剧目，包含舞台、灯光、演员、字幕及混音。录制按实际演出时长进行，请保持页面在前台。</p><label>画质 <select id="videoQuality"><option value="2">960 × 480</option><option value="3" selected>1440 × 720</option></select></label><p class="hint">自动选择浏览器支持的 MP4 或 WebM 格式。声音遵循当前混音及总音量设置。</p><button id="videoBegin" class="pink full">开始导出</button><p id="videoStatus" role="status"></p><progress id="videoProgress" max="100" value="0" style="width:100%" hidden></progress><div id="videoResult"></div>');
- $('videoBegin').onclick=recordStageVideo;
-}
-async function recordStageVideo(){
- if(videoBusy)return;
- const btn=$('videoBegin'),status=$('videoStatus'),progress=$('videoProgress'),result=$('videoResult');
- const scale=Number($('videoQuality').value),oldTime=time;
- const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;
- if(!window.MediaRecorder||!canvas.captureStream){status.textContent='此浏览器不支持视频录制，请尝试新版 Safari 或桌面 Chrome。';return}
- let dest,stream,rec,raf=0,finished=false,cancelled=false,closeHandler,visibilityHandler,tracks=[],chunks=[];
- videoBusy=true;btn.disabled=true;result.replaceChildren();
- try{
-  stop();initAudio();if(!ac||!videoLimiter)throw Error('当前浏览器无法录制音频');
-  await ac.resume();
-  status.textContent='正在准备音频…';prepareMusic();await Promise.all([...reading.values()]);
-  if(audioIds(project).some(id=>!decoded.has(id)))throw Error('有音频文件缺失，请先恢复音频');
-  if(!dialog.open||!btn.isConnected||document.hidden)throw Error('导出已取消');
-  const ctx=canvas.getContext('2d'),stage=surface(),back=background(project),fore=front(project);
-  function paint(t){
-   const actors=render(stage,project,t,back,fore);
-   ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(stage.canvas,0,0,canvas.width,canvas.height);
-   ctx.setTransform(scale,0,0,scale,0,0);
-   const lines=actors.filter(o=>o.lineText).map(o=>{
-    const chars=Array.from(o.lineText),n=Math.ceil(chars.length/36),size=Math.ceil(chars.length/n),from=Math.min(n-1,Math.floor(o.syllable*n))*size;
-    return o.a.name+'  '+chars.slice(from,from+size).join('');
-   });
-   if(lines.length){
-    ctx.font='11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    const width=Math.min(W-8,Math.max(...lines.map(l=>ctx.measureText(l).width))+16);
-    const height=lines.length*16+8,y=H-height-4;
-    ctx.fillStyle='rgba(15,9,24,.82)';ctx.fillRect((W-width)/2,y,width,height);
-    ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W/2,y+12+i*16,width-8));
-   }
-  }
-  paint(0);
-  dest=ac.createMediaStreamDestination();videoLimiter.connect(dest);
-  const picture=canvas.captureStream(30);tracks=[...picture.getTracks(),...dest.stream.getTracks()];stream=new MediaStream(tracks);
-  const types=['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
-  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
-  rec=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:4000000});
-  const done=new Promise((resolve,reject)=>{
-   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-   rec.onstop=resolve;rec.onerror=e=>reject(e.error||Error('录制失败'));
-  });
-  function finish(cancel=false){
-   if(finished)return;finished=true;cancelled=cancel;cancelAnimationFrame(raf);silence();
-   if(rec.state!=='inactive')rec.stop();
-  }
-  closeHandler=()=>finish(true);visibilityHandler=()=>{if(document.hidden)finish(true)};
-  dialog.addEventListener('close',closeHandler);document.addEventListener('visibilitychange',visibilityHandler);
-  btn.textContent='取消录制';btn.disabled=false;btn.onclick=()=>finish(true);progress.hidden=false;
-  silence();const origin=ac.currentTime;rec.start(1000);
-  function tickVideo(){
-   if(finished)return;
-   try{
-    const t=Math.min(project.duration,Math.max(0,ac.currentTime-origin));
-    paint(t);score(t,'',origin);progress.value=t/project.duration*100;status.textContent='正在录制 '+fmt(t)+' / '+fmt(project.duration);
-    if(t>=project.duration)finish();else raf=requestAnimationFrame(tickVideo);
-   }catch(e){status.textContent=e.message;finish(true)}
-  }
-  tickVideo();await done;
-  if(cancelled){status.textContent='已取消录制';return}
-  const type=rec.mimeType||chunks[0]?.type||mime||'video/webm';
-  const blob=new Blob(chunks,{type});if(!blob.size)throw Error('没有生成有效视频');
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=project.title.replace(/[\\/:*?"<>|]/g,'_')+(type.includes('mp4')?'.mp4':'.webm');
-  a.className='soft full';a.textContent='保存视频';result.append(a);
-  const release=()=>URL.revokeObjectURL(url);dialog.addEventListener('close',release,{once:true});
-  status.textContent='录制完成！点击下方保存视频。';progress.value=100;
- }catch(e){status.textContent='导出失败：'+(e.message||e)}
- finally{
-  cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')try{rec.stop()}catch{}
-  if(closeHandler)dialog.removeEventListener('close',closeHandler);
-  if(visibilityHandler)document.removeEventListener('visibilitychange',visibilityHandler);
-  if(dest)try{videoLimiter.disconnect(dest)}catch{}
-  tracks.forEach(t=>t.stop());silence();time=oldTime;draw();meta();videoBusy=false;
-  btn.textContent='重新导出';btn.disabled=false;btn.onclick=recordStageVideo;
- }
-}
-
 async function exportWithMusic(){
  const p=structuredClone(project),ids=audioIds(p)
  const exportButton=dialog.querySelector('[data-do="export"]')
@@ -2685,6 +2651,206 @@ async function restoreRecordings(p){
  for(let e of p.cues)if(e.media===id)e.media=next
  }
  delete p.recordings
+}
+
+</script>
+
+<script>
+/* movie.js */
+'use strict'
+// Record a dedicated canvas, independent of the editor's transport, overlays and viewport.
+function movieDialog(){
+ const supported=!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream)
+ const duration=project.duration
+ let job=null,previewURL='',closed=false
+ popup('导出视频','<div class="movieName"><strong>'+esc(project.title)+'</strong><span>'+fmt(duration)+'</span></div><div id="movieBody"></div>')
+ dialog.classList.add('movieBox')
+ const body=$('movieBody')
+ function release(){
+  if(previewURL){const video=body.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load()}
+   URL.revokeObjectURL(previewURL);previewURL=''}
+ }
+ function exit(){
+  closed=true;cancel();release();dialog.classList.remove('movieBox')
+  document.removeEventListener('visibilitychange',hidden)
+ }
+ dialog.addEventListener('close',exit,{once:true})
+ if(!supported){
+  body.innerHTML='<p>当前浏览器无法录制舞台。请用新版 Safari 或 Chrome 打开剧场。换浏览器前记得先导出剧本。</p>'
+  return
+ }
+ const includeAudio=!!(window.AudioContext||window.webkitAudioContext)
+ const stage=surface(),back=background(project),border=front(project)
+ let size=3,subtitles=true,audioOn=includeAudio&&!mute&&+$('volume').value>0
+ function paint(canvas,t){
+  const actors=render(stage,project,t,back,border,null)
+  const c=canvas.getContext('2d')
+  c.imageSmoothingEnabled=false;c.drawImage(stage.canvas,0,0,canvas.width,canvas.height)
+  if(!subtitles)return
+  const lines=captionLines(actors,36)
+  if(!lines.length)return
+  c.save();c.scale(canvas.width/1440,canvas.height/720)
+  c.textAlign='left';c.textBaseline='middle'
+  c.font='600 25px system-ui, sans-serif'
+  const widths=lines.map(l=>[c.measureText(l.name).width,c.measureText(l.text).width])
+  const widest=Math.max(...widths.map(([a,b])=>a+b+20))
+  const factor=Math.min(1,1320/widest)
+  const width=widest*factor+48,top=704-lines.length*36-20
+  c.fillStyle='rgba(17,10,26,.91)';c.fillRect((1440-width)/2,top,width,lines.length*36+20)
+  lines.forEach((l,i)=>{
+   const [a,b]=widths[i]
+   c.save();c.translate(720-(a+b+20)*factor/2,top+28+i*36);c.scale(factor,1)
+   c.fillStyle='#ffbcd3';c.fillText(l.name,0,0);c.fillStyle='#fff';c.fillText(l.text,a+20,0);c.restore()
+  })
+  c.restore()
+ }
+ function setup(error=''){
+  release()
+  body.innerHTML='<canvas id="movieFrame" width="960" height="480" aria-label="开场预览"></canvas>'+
+   '<div class="movieLine"><label for="movieSize">画质</label><select id="movieSize"><option value="3">高清 · 1440 × 720</option><option value="2">轻量 · 960 × 480</option></select></div>'+
+   '<div class="pair"><label><input id="movieCaptions" type="checkbox">台词与歌词</label><label><input id="movieAudio" type="checkbox">混音台声音</label></div>'+
+   '<p class="hint" role="status"></p><button class="pink full" id="movieStart">'+icon('clapperboard')+'开始导出</button>'
+  const quality=$('movieSize'),subs=$('movieCaptions'),audio=$('movieAudio')
+  quality.value=String(size);subs.checked=subtitles;audio.checked=audioOn;audio.disabled=!includeAudio||+$('volume').value===0
+  quality.onchange=()=>size=+quality.value
+  subs.onchange=()=>{subtitles=subs.checked;paint($('movieFrame'),0)}
+  audio.onchange=()=>audioOn=audio.checked
+  body.querySelector('.hint').textContent=error||(!includeAudio?'此浏览器仅支持无声导出。':!+$('volume').value?'当前主音量为零。需要声音时请先调高主音量。':'')+'从头录制整场，耗时约 '+duration+' 秒。请保持页面在前台。优先使用 MP4，也支持 WebM。'
+  paint($('movieFrame'),0)
+  $('movieStart').onclick=begin
+ }
+ function finishJob(j){
+  if(j.ended)return
+  j.ended=true;clearTimeout(j.timer);clearTimeout(j.timeout)
+  if(j.rec){
+   j.rec.ondataavailable=j.rec.onstop=j.rec.onerror=null
+   if(j.rec.state!=='inactive')try{j.rec.stop()}catch{}
+  }
+  if(j.writer)j.writer.close().catch(()=>{})
+  if(j.stream)j.stream.getTracks().forEach(track=>track.stop())
+  if(j.out)j.out.stream.getTracks().forEach(track=>track.stop())
+  if(j.limiter)j.limiter.disconnect()
+  if(j.wake)j.wake.release().catch(()=>{})
+  if(j.audio)silence()
+  job=null
+ }
+ function cancel(message=''){
+  if(!job)return
+  finishJob(job)
+  if(!closed&&dialog.open)setup(message)
+ }
+ function hidden(){if(document.hidden)cancel('导出已中断。请保持页面在前台，重新开始导出。')}
+ document.addEventListener('visibilitychange',hidden)
+ function ready(blob){
+  const ext=blob.type.includes('mp4')?'mp4':'webm'
+  const name=(project.title.replace(/[\\/:*?"<>|]/g,'_').trim()||'Spielraum')+'.'+ext
+  previewURL=URL.createObjectURL(blob)
+  body.innerHTML='<video controls playsinline preload="metadata" aria-label="导出预览"></video>'+
+   '<div class="movieLine"><strong>导出完成</strong><output>'+ext.toUpperCase()+' · '+(blob.size/1048576).toFixed(1)+' MB</output></div>'+
+   '<p role="status" class="hint">请在关闭前保存视频。下载后也可以在「文件」里找到它。</p>'+
+   '<div class="pair"><button id="movieAgain" class="soft">重新导出</button><a class="pink movieSave">'+icon('download')+'下载视频</a></div>'
+  const video=body.querySelector('video'),save=body.querySelector('a'),hint=body.querySelector('.hint')
+  video.onerror=()=>{if(previewURL&&video.isConnected)hint.textContent='当前浏览器无法预览，请下载播放或改用轻量画质重试。'}
+  video.src=previewURL;save.href=previewURL;save.download=name
+  $('movieAgain').onclick=()=>setup()
+  if(navigator.share&&navigator.canShare&&window.File){
+   const file=new File([blob],name,{type:'video/'+ext})
+   if(navigator.canShare({files:[file]})){
+    const share=document.createElement('button');share.className='soft';share.textContent='分享 / 保存'
+    save.before(share);hint.textContent='在 iPad 上点「分享 / 保存」，可选择存储视频或存储到「文件」。'
+    share.onclick=async()=>{video.pause();try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')hint.textContent='这台设备无法直接分享，请点「下载视频」。'}}
+   }
+  }
+ }
+ async function begin(){
+  if(job||closed)return
+  const j=job={audio:audioOn,ended:false,chunks:[]}
+  body.innerHTML='<canvas id="movieFrame" aria-label="正在录制的舞台"></canvas>'+
+   '<div class="movieLine"><strong role="status" id="movieState">准备中…</strong><output id="movieClock"></output></div>'+
+   '<progress value="0" max="'+duration+'" aria-label="导出进度"></progress><p class="hint">请保持剧场在前台，不要锁屏或切换应用。</p>'+
+   '<button class="soft full" id="movieCancel">取消导出</button>'
+  const canvas=$('movieFrame'),status=$('movieState'),clock=$('movieClock'),progress=body.querySelector('progress')
+  canvas.width=W*size;canvas.height=H*size
+  $('movieCancel').onclick=()=>cancel()
+  const fail=(msg='导出失败，请尝试轻量画质，或使用新版 Safari / Chrome。')=>{if(job===j)cancel(msg)}
+  try{
+   paint(canvas,0)
+   if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(j.ended)w.release().catch(()=>{});else j.wake=w}).catch(()=>{})
+   if(j.audio){
+    initAudio();prepareMusic()
+    j.timeout=setTimeout(()=>fail('音频准备超时，请检查音乐文件或取消勾选声音后重试。'),30000)
+    await Promise.all([ac.resume(),...audioIds(project).map(k=>reading.get(k))])
+    if(j.ended)return
+    clearTimeout(j.timeout)
+    if(audioIds(project).some(k=>!decoded.has(k)))return fail('有导入音乐未能加载。请先恢复音乐，或取消勾选声音。')
+    j.out=ac.createMediaStreamDestination()
+    j.limiter=mixLimiter()
+    const gain=ac.createGain();gain.gain.value=+$('volume').value/100
+    voiceBus.connect(gain);gain.connect(j.limiter);j.limiter.connect(j.out)
+   }
+   // A writable video track delivers frames even if the compositor throttles canvas capture.
+   if(window.MediaStreamTrackGenerator&&window.VideoFrame){
+    try{
+     const track=new MediaStreamTrackGenerator({kind:'video'})
+     j.writer=track.writable.getWriter()
+     j.stream=new MediaStream([track])
+    }catch{j.writer=null}
+   }
+   if(!j.stream)j.stream=canvas.captureStream(30)
+   if(j.audio)j.stream.addTrack(j.out.stream.getAudioTracks()[0])
+   const formats=['video/mp4;codecs=avc1.42E01F'+(j.audio?',mp4a.40.2':''),'video/mp4','video/webm;codecs=vp8'+(j.audio?',opus':''),'video/webm','']
+   for(const mimeType of formats){
+    try{
+     if(mimeType&&MediaRecorder.isTypeSupported&&!MediaRecorder.isTypeSupported(mimeType))continue
+     const opts={videoBitsPerSecond:size===3?4800000:2400000}
+     if(mimeType)opts.mimeType=mimeType
+     const rec=new MediaRecorder(j.stream,opts)
+     rec.start();j.rec=rec;break
+    }catch{}
+   }
+   if(!j.rec)return fail()
+   j.rec.ondataavailable=ev=>{if(ev.data.size)j.chunks.push(ev.data)}
+   j.rec.onerror=()=>fail()
+   j.rec.onstop=()=>{
+    if(j.ended)return
+    if(!j.complete||!j.chunks.length)return fail()
+    const mime=(j.chunks[0].type||j.rec.mimeType).split(';')[0]
+    const blob=new Blob(j.chunks,{type:mime})
+    if(blob.size<512||!['video/mp4','video/webm'].includes(mime))return fail()
+    finishJob(j);ready(blob)
+   }
+   const start=j.audio?ac.currentTime:performance.now()/1000
+   let lastFrame=-1,nextScore=0
+   status.textContent='正在导出 · '+(j.rec.mimeType.includes('mp4')?'MP4':'WebM')
+   function step(){
+    if(j.ended)return
+    try{
+     if(document.hidden||j.audio&&ac.state!=='running')return fail('导出已中断，请保持页面在前台后重试。')
+     const t=(j.audio?ac.currentTime:performance.now()/1000)-start
+     if(t>=duration){
+      j.complete=true;progress.value=duration;clock.textContent=fmt(duration);status.textContent='正在生成文件…'
+      j.rec.stop();if(j.audio)silence()
+      j.timeout=setTimeout(()=>fail(),30000)
+      return
+     }
+     if(j.audio&&t>=nextScore){score(t,'',start,2);nextScore=t+.15}
+     const frameIndex=Math.floor(t*30)
+     if(frameIndex!==lastFrame){
+      lastFrame=frameIndex;paint(canvas,t)
+      if(j.writer&&j.writer.desiredSize>0){
+       const frame=new VideoFrame(canvas,{timestamp:Math.round(t*1e6),duration:33333})
+       j.writer.write(frame).catch(()=>{if(!j.ended)fail()}).finally(()=>frame.close())
+      }
+      progress.value=t;clock.textContent=fmt(t)+' / '+fmt(duration)
+     }
+     const now=(j.audio?ac.currentTime:performance.now()/1000)-start
+     j.timer=setTimeout(step,Math.max(4,1000*(Math.min(duration,(lastFrame+1)/30)-now)))
+    }catch{fail()}
+   }
+   step()
+  }catch{fail()}
+ }
+ setup()
 }
 
 </script>
