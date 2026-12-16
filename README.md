@@ -31,7 +31,7 @@ A pixel-art musical theatre simulator
 
 ## 示例与署名
 
-《Helpless》选自音乐剧《Hamilton》，词曲 Lin-Manuel Miranda。剧场示例参考 Everyone Piano 的钢琴谱，用合成音演奏节选。图标来自 Lucide，许可声明随 `index.html` 一同提供。
+《Helpless》选自音乐剧《Hamilton》，词曲 Lin-Manuel Miranda。内置试演片段参考网络公开的钢琴谱（Everyone Piano），以合成音演奏节选，仅作为功能演示。相关权利归原权利人所有，如涉及侵权，请联系维护者核实并移除。图标来自 Lucide，许可声明随 `index.html` 一同提供。
 
 ## 项目性质与版权声明
 
