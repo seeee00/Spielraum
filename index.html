@@ -889,7 +889,7 @@ function render(ctx,p,t,bg,fg,focus){
 
 <script>
 /* sound.js */
-let ac,master,voiceBus,mute=false,soundOrigin=null
+let ac,master,voiceBus,videoLimiter,mute=false,soundOrigin=null
 const buses=new Map(),sources=new Set()
 function mixOutput(id){
  if(buses.has(id))return buses.get(id).input
@@ -914,7 +914,7 @@ const chords=[[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62
 const melody=[76,72,71,69,71,72,77,76,72,69,67,69,72,76,79,81,79,76,74,71,67,69,71,74,77,76,74,72,69,65,68,71,76,80,83,80,81,76,72,71,69,72,71,68,64,68,71,76]
 function initAudio(){
  if(!window.AudioContext&&!window.webkitAudioContext)return
- if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createGain();const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-6;limiter.knee.value=4;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.16;master.connect(limiter);limiter.connect(ac.destination);level()}
+ if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createGain();const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-6;limiter.knee.value=4;limiter.ratio.value=12;limiter.attack.value=.003;limiter.release.value=.16;master.connect(limiter);limiter.connect(ac.destination);videoLimiter=limiter;level()}
  if(ac.state!=='running')ac.resume()
  silence()
 }
@@ -1270,7 +1270,7 @@ function confirmBox(prompt,op,id=''){
  popup('请确认','<p>'+esc(prompt)+'</p>'+pair(button('cancel','取消'),button(op,'确认','','danger',id)))
 }
 function library(){
- popup('我的剧目',field('当前剧名','<input aria-label="当前剧名" maxlength="36" id="newTitle" value="'+esc(project.title)+'">')+button('rename','保存剧名','check','soft full')+bar+pair(button('new','新建剧目','plus'),button('example','载入 Helpless','clapperboard'))+'<div class="library">'+book.list.map(p=>'<div class="line">'+button('load',esc(p.title),p===project?'check':'book-open',p===project?'soft on':'soft',p.id)+button('copyProject','','copy','square',p.id)+(book.list.length>1?button('remove','','trash-2','square',p.id):'')+'</div>').join('')+'</div>'+pair(button('export','导出剧本','download'),button('import','导入剧本','upload'))+'<p class="hint">剧目保存在当前浏览器。导出剧本会包含导入的原始音乐，换设备前请先导出。导入会创建副本。</p>'+button('help','排练指南','book-open','soft full'))
+ popup('我的剧目',field('当前剧名','<input aria-label="当前剧名" maxlength="36" id="newTitle" value="'+esc(project.title)+'">')+button('rename','保存剧名','check','soft full')+bar+pair(button('new','新建剧目','plus'),button('example','载入 Helpless','clapperboard'))+'<div class="library">'+book.list.map(p=>'<div class="line">'+button('load',esc(p.title),p===project?'check':'book-open',p===project?'soft on':'soft',p.id)+button('copyProject','','copy','square',p.id)+(book.list.length>1?button('remove','','trash-2','square',p.id):'')+'</div>').join('')+'</div>'+pair(button('export','导出剧本','download'),button('import','导入剧本','upload'))+button('videoExport','导出视频','download','pink full')+'<p class="hint">剧目保存在当前浏览器。导出剧本会包含导入的原始音乐，换设备前请先导出。导入会创建副本。</p>'+button('help','排练指南','book-open','soft full'))
 }
 const trackId=()=>tab===2?'light':tab===3?selectedBand():who
 function firstGap(id,at,len,ignore=''){
@@ -1369,6 +1369,7 @@ document.addEventListener('click',ev=>{
  if(op==='remove')return confirmBox('删除《'+book.list.find(p=>p.id===id).title+'》？删除后无法撤销。','removeYes',id)
  if(op==='removeYes'){book.list=book.list.filter(p=>p.id!==id);if(project.id===id)switchTo(book.list[0]);store();library();return}
  if(op==='export')return exportWithMusic()
+ if(op==='videoExport')return videoExportDialog()
  if(bandAction(op,id))return
  if(op==='import'){$('open').click();return}
  if(op==='tab'||op==='track'||op==='closecue'){
@@ -2572,6 +2573,91 @@ function checkBand(p,test,num){
  for(let n of q.peaks)num(n,0,100)
  }
 }
+
+/* Video export: record a dedicated stage canvas and the existing audio mix. */
+let videoBusy=false;
+function videoExportDialog(){
+ if(videoBusy)return;
+ popup('导出视频','<p>录制完整剧目，包含舞台、灯光、演员、字幕及混音。录制按实际演出时长进行，请保持页面在前台。</p><label>画质 <select id="videoQuality"><option value="2">960 × 480</option><option value="3" selected>1440 × 720</option></select></label><p class="hint">自动选择浏览器支持的 MP4 或 WebM 格式。声音遵循当前混音及总音量设置。</p><button id="videoBegin" class="pink full">开始导出</button><p id="videoStatus" role="status"></p><progress id="videoProgress" max="100" value="0" style="width:100%" hidden></progress><div id="videoResult"></div>');
+ $('videoBegin').onclick=recordStageVideo;
+}
+async function recordStageVideo(){
+ if(videoBusy)return;
+ const btn=$('videoBegin'),status=$('videoStatus'),progress=$('videoProgress'),result=$('videoResult');
+ const scale=Number($('videoQuality').value),oldTime=time;
+ const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;
+ if(!window.MediaRecorder||!canvas.captureStream){status.textContent='此浏览器不支持视频录制，请尝试新版 Safari 或桌面 Chrome。';return}
+ let dest,stream,rec,raf=0,finished=false,cancelled=false,closeHandler,visibilityHandler,tracks=[],chunks=[];
+ videoBusy=true;btn.disabled=true;result.replaceChildren();
+ try{
+  stop();initAudio();if(!ac||!videoLimiter)throw Error('当前浏览器无法录制音频');
+  await ac.resume();
+  status.textContent='正在准备音频…';prepareMusic();await Promise.all([...reading.values()]);
+  if(audioIds(project).some(id=>!decoded.has(id)))throw Error('有音频文件缺失，请先恢复音频');
+  if(!dialog.open||!btn.isConnected||document.hidden)throw Error('导出已取消');
+  const ctx=canvas.getContext('2d'),stage=surface(),back=background(project),fore=front(project);
+  function paint(t){
+   const actors=render(stage,project,t,back,fore);
+   ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(stage.canvas,0,0,canvas.width,canvas.height);
+   ctx.setTransform(scale,0,0,scale,0,0);
+   const lines=actors.filter(o=>o.lineText).map(o=>{
+    const chars=Array.from(o.lineText),n=Math.ceil(chars.length/36),size=Math.ceil(chars.length/n),from=Math.min(n-1,Math.floor(o.syllable*n))*size;
+    return o.a.name+'  '+chars.slice(from,from+size).join('');
+   });
+   if(lines.length){
+    ctx.font='11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const width=Math.min(W-8,Math.max(...lines.map(l=>ctx.measureText(l).width))+16);
+    const height=lines.length*16+8,y=H-height-4;
+    ctx.fillStyle='rgba(15,9,24,.82)';ctx.fillRect((W-width)/2,y,width,height);
+    ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,W/2,y+12+i*16,width-8));
+   }
+  }
+  paint(0);
+  dest=ac.createMediaStreamDestination();videoLimiter.connect(dest);
+  const picture=canvas.captureStream(30);tracks=[...picture.getTracks(),...dest.stream.getTracks()];stream=new MediaStream(tracks);
+  const types=['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+  rec=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:4000000});
+  const done=new Promise((resolve,reject)=>{
+   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   rec.onstop=resolve;rec.onerror=e=>reject(e.error||Error('录制失败'));
+  });
+  function finish(cancel=false){
+   if(finished)return;finished=true;cancelled=cancel;cancelAnimationFrame(raf);silence();
+   if(rec.state!=='inactive')rec.stop();
+  }
+  closeHandler=()=>finish(true);visibilityHandler=()=>{if(document.hidden)finish(true)};
+  dialog.addEventListener('close',closeHandler);document.addEventListener('visibilitychange',visibilityHandler);
+  btn.textContent='取消录制';btn.disabled=false;btn.onclick=()=>finish(true);progress.hidden=false;
+  silence();const origin=ac.currentTime;rec.start(1000);
+  function tickVideo(){
+   if(finished)return;
+   try{
+    const t=Math.min(project.duration,Math.max(0,ac.currentTime-origin));
+    paint(t);score(t,'',origin);progress.value=t/project.duration*100;status.textContent='正在录制 '+fmt(t)+' / '+fmt(project.duration);
+    if(t>=project.duration)finish();else raf=requestAnimationFrame(tickVideo);
+   }catch(e){status.textContent=e.message;finish(true)}
+  }
+  tickVideo();await done;
+  if(cancelled){status.textContent='已取消录制';return}
+  const type=rec.mimeType||chunks[0]?.type||mime||'video/webm';
+  const blob=new Blob(chunks,{type});if(!blob.size)throw Error('没有生成有效视频');
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=project.title.replace(/[\\/:*?"<>|]/g,'_')+(type.includes('mp4')?'.mp4':'.webm');
+  a.className='soft full';a.textContent='保存视频';result.append(a);
+  const release=()=>URL.revokeObjectURL(url);dialog.addEventListener('close',release,{once:true});
+  status.textContent='录制完成！点击下方保存视频。';progress.value=100;
+ }catch(e){status.textContent='导出失败：'+(e.message||e)}
+ finally{
+  cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')try{rec.stop()}catch{}
+  if(closeHandler)dialog.removeEventListener('close',closeHandler);
+  if(visibilityHandler)document.removeEventListener('visibilitychange',visibilityHandler);
+  if(dest)try{videoLimiter.disconnect(dest)}catch{}
+  tracks.forEach(t=>t.stop());silence();time=oldTime;draw();meta();videoBusy=false;
+  btn.textContent='重新导出';btn.disabled=false;btn.onclick=recordStageVideo;
+ }
+}
+
 async function exportWithMusic(){
  const p=structuredClone(project),ids=audioIds(p)
  const exportButton=dialog.querySelector('[data-do="export"]')
